@@ -78,7 +78,7 @@ export async function bake(html, root = '.') {
   try { Object.defineProperty(g, 'localStorage', { value: local, configurable: true, writable: true }); } catch { /* the script guards every use */ }
   g.fetch = async (p) => { try { const text = readFileSync(`${root}/${p}`, 'utf8'); return { ok: true, json: async () => JSON.parse(text), text: async () => text }; } catch { return { ok: false, json: async () => null, text: async () => '' }; } };
   try {
-    const code = html.slice(html.indexOf('<script type="module">') + 22, html.lastIndexOf('</script>'));
+    const code = html.slice(html.indexOf('<script type="module">') + 22, html.lastIndexOf('</script>', html.lastIndexOf('<script type="module" src=')));
     await import('data:text/javascript;base64,' + Buffer.from(`${code}\n// bake ${++runs}`).toString('base64'));
     await g.__distillation.ready;
   } finally {
